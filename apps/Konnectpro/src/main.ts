@@ -1,4 +1,4 @@
-import express, { Request, Response } from "express";
+import express from "express";
 import mongoose from "mongoose";
 import OpenAI from "openai";
 import dotenv from "dotenv";
@@ -31,13 +31,18 @@ mongoose.connect(process.env.MONGO_URI!)
         console.error("MongoDB connection error:", message);
     });
 
+app.get("/", (req, res) => {
+    res.send("KonnectPro Backend is running");
+}
+);
+
 // Endpoint: Process User Query
-app.post('/request-service', async (req: Request, res: Response) => {
+app.post('/request-service', async (req, res) => {
     const { query } = req.body;
 
     try {
         const response = await openai.chat.completions.create({
-            model: "gpt-4",
+            model: "gpt-3.5-turbo",
             messages: [
                 { role: "system", content: "You are an assistant that extracts structured data from user service requests." },
                 { role: "user", content: `Extract JSON with keys: service_type, urgency, issue from this query: "${query}"` }
