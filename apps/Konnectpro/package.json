@@ -17,7 +17,7 @@
             "cjs"
           ],
           "bundle": false,
-          "main": "apps/Konnectpro/src/main.ts",
+          "main": "apps/konnectpro/src/main.ts",
           "tsConfig": "apps/Konnectpro/tsconfig.app.json",
           "assets": [
             "apps/Konnectpro/src/assets"
@@ -103,6 +103,9 @@
     }
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "dotenv": "^17.2.2",
+    "express": "^4.21.2",
+    "mongoose": "^8.18.2",
+    "openai": "^5.23.0"
   }
 }
