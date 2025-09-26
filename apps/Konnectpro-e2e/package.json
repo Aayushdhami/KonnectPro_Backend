@@ -1,0 +1,26 @@
+{
+  "name": "@yes/Konnectpro-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@yes/Konnectpro"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/Konnectpro-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@yes/Konnectpro:build",
+          "@yes/Konnectpro:serve"
+        ]
+      }
+    }
+  }
+}
